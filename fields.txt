@@ -1,0 +1,244 @@
+{
+  "btnToggle": {
+    "type": "button",
+    "label": "⏯️ Iniciar / Pausar Contador",
+    "value": "btnToggle",
+    "group": "1. Controles Rápidos"
+  },
+  "btnAddTest": {
+    "type": "button",
+    "label": "➕ Añadir 1 Minuto (Prueba)",
+    "value": "btnAddTest",
+    "group": "1. Controles Rápidos"
+  },
+  "btnReset": {
+    "type": "button",
+    "label": "🔄 Reiniciar al Tiempo Inicial",
+    "value": "btnReset",
+    "group": "1. Controles Rápidos"
+  },
+  "initialHours": {
+    "type": "number",
+    "label": "Horas Iniciales",
+    "value": 2,
+    "min": 0,
+    "step": 1,
+    "group": "2. Configuración General"
+  },
+  "initialMinutes": {
+    "type": "number",
+    "label": "Minutos Iniciales",
+    "value": 0,
+    "min": 0,
+    "max": 59,
+    "step": 1,
+    "group": "2. Configuración General"
+  },
+  "startPaused": {
+    "type": "dropdown",
+    "label": "Iniciar pausado al reiniciar",
+    "value": "true",
+    "options": {
+      "true": "Sí (Recomendado)",
+      "false": "No"
+    },
+    "group": "2. Configuración General"
+  },
+  "addWhilePaused": {
+    "type": "dropdown",
+    "label": "¿Sumar tiempo mientras está pausado?",
+    "value": "true",
+    "options": {
+      "true": "Sí",
+      "false": "No"
+    },
+    "group": "2. Configuración General"
+  },
+  "subSeconds": {
+    "type": "number",
+    "label": "Minutos por Suscripción (Tier 1)",
+    "value": 5,
+    "min": 0,
+    "step": 0.5,
+    "group": "3. Suscripciones"
+  },
+  "subGiftSeconds": {
+    "type": "number",
+    "label": "Minutos por Sub Regalada (c/u)",
+    "value": 5,
+    "min": 0,
+    "step": 0.5,
+    "group": "3. Suscripciones"
+  },
+  "tier2Multiplier": {
+    "type": "number",
+    "label": "Multiplicador Tier 2 (Ej. 2 = doble)",
+    "value": 2,
+    "min": 1,
+    "step": 0.5,
+    "group": "3. Suscripciones"
+  },
+  "tier3Multiplier": {
+    "type": "number",
+    "label": "Multiplicador Tier 3 (Ej. 5 = quíntuple)",
+    "value": 5,
+    "min": 1,
+    "step": 0.5,
+    "group": "3. Suscripciones"
+  },
+  "bitsMin": {
+    "type": "number",
+    "label": "Mínimo de Bits para activar",
+    "value": 100,
+    "min": 1,
+    "group": "4. Bits y Donaciones"
+  },
+  "bitsAmount": {
+    "type": "number",
+    "label": "Cada cuántos Bits suma tiempo (Ej. 100)",
+    "value": 100,
+    "min": 1,
+    "group": "4. Bits y Donaciones"
+  },
+  "bitsSeconds": {
+    "type": "number",
+    "label": "Minutos a sumar por bloque de Bits",
+    "value": 1,
+    "min": 0,
+    "step": 0.1,
+    "group": "4. Bits y Donaciones"
+  },
+  "tipMin": {
+    "type": "number",
+    "label": "Donación mínima ($ USD/Moneda local)",
+    "value": 1,
+    "min": 0,
+    "group": "4. Bits y Donaciones"
+  },
+  "tipAmount": {
+    "type": "number",
+    "label": "Cada cuánto dinero suma tiempo (Ej. 1)",
+    "value": 1,
+    "min": 0.1,
+    "step": 0.5,
+    "group": "4. Bits y Donaciones"
+  },
+  "tipSeconds": {
+    "type": "number",
+    "label": "Minutos a sumar por bloque de Donación",
+    "value": 1,
+    "min": 0,
+    "step": 0.1,
+    "group": "4. Bits y Donaciones"
+  },
+  "raidMinViewers": {
+    "type": "number",
+    "label": "Mínimo de viewers en Raid",
+    "value": 5,
+    "min": 1,
+    "group": "5. Raids y Tienda SE"
+  },
+  "raidBaseSeconds": {
+    "type": "number",
+    "label": "Minutos base por recibir Raid",
+    "value": 5,
+    "min": 0,
+    "step": 0.5,
+    "group": "5. Raids y Tienda SE"
+  },
+  "raidPerViewerSeconds": {
+    "type": "number",
+    "label": "Segundos extra por cada viewer del Raid",
+    "value": 5,
+    "min": 0,
+    "group": "5. Raids y Tienda SE"
+  },
+  "storeItemName": {
+    "type": "text",
+    "label": "Nombre del ítem en SE Store (Vacío = cualquiera)",
+    "value": "Tiempo Extensible",
+    "group": "5. Raids y Tienda SE"
+  },
+  "storeItemSeconds": {
+    "type": "number",
+    "label": "Minutos por canje en SE Store",
+    "value": 5,
+    "min": 0,
+    "step": 0.5,
+    "group": "5. Raids y Tienda SE"
+  },
+  "widgetTitle": {
+    "type": "text",
+    "label": "Título del Contador",
+    "value": "TIEMPO RESTANTE",
+    "group": "6. Estilo y Apariencia"
+  },
+  "fontName": {
+    "type": "googleFont",
+    "label": "Tipografía (Google Fonts)",
+    "value": "Montserrat",
+    "group": "6. Estilo y Apariencia"
+  },
+  "titleSize": {
+    "type": "slider",
+    "label": "Tamaño del Título (px)",
+    "value": 18,
+    "min": 10,
+    "max": 60,
+    "group": "6. Estilo y Apariencia"
+  },
+  "timerSize": {
+    "type": "slider",
+    "label": "Tamaño de los Números (px)",
+    "value": 64,
+    "min": 20,
+    "max": 150,
+    "group": "6. Estilo y Apariencia"
+  },
+  "bgColor": {
+    "type": "colorpicker",
+    "label": "Color de Fondo",
+    "value": "rgba(18, 18, 24, 0.9)",
+    "group": "6. Estilo y Apariencia"
+  },
+  "titleColor": {
+    "type": "colorpicker",
+    "label": "Color del Título",
+    "value": "#a0a0b0",
+    "group": "6. Estilo y Apariencia"
+  },
+  "timerColor": {
+    "type": "colorpicker",
+    "label": "Color de los Números",
+    "value": "#ffffff",
+    "group": "6. Estilo y Apariencia"
+  },
+  "accentColor": {
+    "type": "colorpicker",
+    "label": "Color de Notificación (+Tiempo)",
+    "value": "#9146FF",
+    "group": "6. Estilo y Apariencia"
+  },
+  "borderColor": {
+    "type": "colorpicker",
+    "label": "Color del Borde",
+    "value": "#9146FF",
+    "group": "6. Estilo y Apariencia"
+  },
+  "borderWidth": {
+    "type": "slider",
+    "label": "Grosor del Borde (px)",
+    "value": 3,
+    "min": 0,
+    "max": 15,
+    "group": "6. Estilo y Apariencia"
+  },
+  "borderRadius": {
+    "type": "slider",
+    "label": "Redondeo de Esquinas (px)",
+    "value": 16,
+    "min": 0,
+    "max": 50,
+    "group": "6. Estilo y Apariencia"
+  }
+}
