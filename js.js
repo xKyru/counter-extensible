@@ -7,6 +7,7 @@ let fieldData = {};
 let prevConfigSignature = null;
 let widgetLoadDebounceTimer = null;
 let lastKnownGoodState = null;
+  let recentBulkGifts = {};
 
 // Clave estrictamente alfanumérica según SE_API.store
 const STORAGE_KEY = 'seExtensibleTimerV1';
@@ -258,13 +259,35 @@ window.addEventListener('onEventReceived', function (obj) {
       const minutesPerGiftSub = Number(fieldData.subGiftMinutes) || Number(fieldData.subGiftSeconds) || 0;
       const minutesPerNormalSub = Number(fieldData.subMinutes) || Number(fieldData.subSeconds) || 0;
 
+      const now = Date.now();
+      const senderKey = String(event.sender || event.name || 'anon').toLowerCase();
+
+      // 1. Si es el evento masivo (community gift), sumamos todo de golpe
+      //    y registramos cuántas subs individuales "sobrantes" ignorar de este sender
       if (event.bulkGifted === true) {
         const giftCount = Number(event.amount) || 1;
+        recentBulkGifts[senderKey] = {
+          remaining: giftCount,
+          expiresAt: now + 15000 // 15 segundos de margen
+        };
         secondsToAdd = giftCount * minutesPerGiftSub * 60 * subMultiplier;
         break;
       }
 
+      // 2. Si es una sub regalada individual que pertenece a un community gift recién sumado, la ignoramos
       const isGifted = Boolean(event.gifted);
+      if (isGifted) {
+        const bulkEntry = recentBulkGifts[senderKey];
+        if (bulkEntry && bulkEntry.expiresAt > now && bulkEntry.remaining > 0) {
+          bulkEntry.remaining -= 1;
+          if (bulkEntry.remaining <= 0) {
+            delete recentBulkGifts[senderKey];
+          }
+          break;
+        }
+      }
+
+      // 3. Sub normal o sub regalada suelta (no parte de un community gift)
       const minutesPerSub = isGifted ? minutesPerGiftSub : minutesPerNormalSub;
       secondsToAdd = minutesPerSub * 60 * subMultiplier;
       break;
