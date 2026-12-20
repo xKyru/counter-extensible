@@ -34,7 +34,7 @@
   "tipMin": 1,
   "tipAmount": 1,
   "tipSeconds": 2,
-  "raidMinViewers": 1,
+  "raidMinViewers": 10,
   "raidBaseSeconds": 5,
   "raidPerViewerSeconds": 5,
   "storeItemName": "Tiempo Extensible",
